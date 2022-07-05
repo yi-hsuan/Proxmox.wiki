@@ -2,10 +2,8 @@
 Create in Proxmox VE Web UI or modify /etc/network/interfaces.  
 Replace vmbr197 with the name which you want to use in your Proxmox VE Server.  
 Replace 192.168.97.1/24 with the subnet which you want to use for the guests.  
-Use the command below to apply the change of network configuration.
-```
-ifup -a
-``` 
+Use `ifup -a` to apply the change of network configuration.
+
 
 ## Setup DHCP Server
 __Install isc-dhcp-server__
@@ -39,12 +37,9 @@ Jul 04 11:25:00 pve-cloud systemd[1]: isc-dhcp-server.service: Failed with resul
 Jul 04 11:25:00 pve-cloud systemd[1]: Failed to start LSB: DHCP server.
 ```
 Get the PID of dhcpd from the output. The PID of dhcpd above is 752861.  
-You could use the command below to get detailed information. (Replace 752561 with the PID in your output)
-```
-journalctl _PID=752861
-```
-You could get the detailed information as below.
-```
+You could use `journalctl _PID=752861` to get detailed information. (Replace 752561 with the PID in your output)  
+You could get the detailed information below.
+```console
 -- Journal begins at Thu 2022-06-30 03:57:44 UTC, ends at Tue 2022-07-05 04:01:53 UTC. --
 Jul 04 11:24:58 pve-cloud dhcpd[752861]: Wrote 0 leases to leases file.
 Jul 04 11:24:58 pve-cloud dhcpd[752861]: 
@@ -66,3 +61,5 @@ Jul 04 11:24:58 pve-cloud dhcpd[752861]:
 Jul 04 11:24:58 pve-cloud dhcpd[752861]: exiting.
 
 ```
+## Reference
+* [How To Setup A Proxmox DHCP Server To Assign IPs To Guests](https://blog.f2h.cloud/proxmox-dhcp-server/)
