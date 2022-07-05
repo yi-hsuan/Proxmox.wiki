@@ -19,7 +19,7 @@ If the service could not start properly, you could refer to the steps below for 
 systemctl status isc-dhcp-server.service
 ```
 Get the status of DHCP services. Below is an example of the output.
-```
+```console
 ● isc-dhcp-server.service - LSB: DHCP server
      Loaded: loaded (/etc/init.d/isc-dhcp-server; generated)
      Active: failed (Result: exit-code) since Mon 2022-07-04 11:25:00 UTC; 16h ago
